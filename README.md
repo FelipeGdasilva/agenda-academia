@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🥊 Agenda Academia - Boxe & Sparring
 
-## Getting Started
+Sistema de agendamento de treinos de boxe e sessões de sparring, desenvolvido para gerenciar alunos, horários de aulas,capacidade máxima e reservas.
 
-First, run the development server:
+## 🛠️ Tecnologias Utilizadas
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework:** Next.js (App Router) & TypeScript
+- **Banco de Dados:** PostgreSQL (via Docker)
+- **ORM:** Prisma 7
+- **Gerenciamento de Banco:** DBeaver
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🗄️ Estrutura do Banco de Dados
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+O banco conta com três tabelas principais:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `students`: cadastro dos alunos (`id`, `name`, `email`, `phone`, `created_at`).
+- `sessions`: treinos e horários disponíveis (`id`, `modality`, `type`, `start_at`, `durati...`)
+- `bookings`: reservas vinculando alunos às sessões (`id`, `status`, `student_id`, ...)
 
-## Learn More
+## 🚀 Como rodar o projeto
 
-To learn more about Next.js, take a look at the following resources:
+1. **Subir o banco de dados no Docker:**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   `docker compose up -d`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Instalar as dependências:**
 
-## Deploy on Vercel
+   `npm install`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Gerar o Prisma Client:**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   `npx prisma generate`
+
+4. **Iniciar o servidor de desenvolvimento:**
+
+   `npm run dev`
+
+## 📌 Status do Projeto
+
+- [x] Configuração do ambiente com Docker e PostgreSQL
+- [x] Modelagem e criação das tabelas no DBeaver e sincronização com Prisma
+- [ ] Desenvolvimento das rotas da API (Alunos, Sessões e Reservas)
+- [ ] Interface Front-end
