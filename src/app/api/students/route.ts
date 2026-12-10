@@ -22,6 +22,6 @@ export async function POST(request:NextRequest){
         return NextResponse.json(newStudents, {status:201});
     }catch(error){
         console.log(error)
-        return NextResponse.json({error: "Erro ao cria students"}, {status:500})
+        return NextResponse.json({error: "Erro ao cria students"}, {status:500});
     }
 }
